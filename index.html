@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Authentication Screen -->
+        <div class="quiz-card" id="auth-screen">
+            <h1 id="auth-title">Sign In</h1>
+            <div id="auth-forms">
+                <div class="form-group" id="login-form">
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button class="restart-btn" id="login-btn" style="width: 100%; margin-top: 20px;">Sign In</button>
+                    <p class="auth-toggle">Don't have an account? <span id="go-to-signup">Sign Up</span></p>
+                </div>
+
+                <div class="form-group" id="signup-form" style="display: none;">
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                    <input type="email" id="signup-email" placeholder="Email Address" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <button class="restart-btn" id="signup-btn" style="width: 100%; margin-top: 20px;">Sign Up</button>
+                    <p class="auth-toggle">Already have an account? <span id="go-to-login">Sign In</span></p>
+                </div>
+            </div>
+            <div id="auth-error"
+                style="color: var(--incorrect-color); text-align: center; margin-top: 15px; font-weight: 600;"></div>
+        </div>
+
+        <div class="quiz-card" id="concept-screen" style="display: none;">
+            <h1>Select a Concept</h1>
+            <div class="concept-grid">
+                <div class="concept-card" onclick="selectCategory('Strings')">
+                    <div class="concept-icon">🔤</div>
+                    <h3>Strings</h3>
+                    <p>Master text manipulation</p>
+                </div>
+                <div class="concept-card" onclick="selectCategory('Arrays')">
+                    <div class="concept-icon">📊</div>
+                    <h3>Arrays</h3>
+                    <p>Explore data structures</p>
+                </div>
+                <div class="concept-card" onclick="selectCategory('OOPs')">
+                    <div class="concept-icon">🏗️</div>
+                    <h3>OOPs</h3>
+                    <p>Learn modular design</p>
+                </div>
+                <div class="concept-card" onclick="selectCategory('Exceptions')">
+                    <div class="concept-icon">🛡️</div>
+                    <h3>Exceptions</h3>
+                    <p>Handle errors safely</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="quiz-card" id="quiz-screen" style="display: none;">
+            <h1>Quiz Game</h1>
+            <div id="question-container">
+                <p id="question-text">Loading question...</p>
+                <div class="options-container" id="options-container">
+                    <!-- Options will be injected here -->
+                </div>
+                <div id="feedback"></div>
+                <button class="restart-btn" id="next-btn" style="display: none; width: 100%; margin-top: 20px;">Next
+                    Question →</button>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="quiz-card" id="result-screen">
+            <h1>Quiz Complete!</h1>
+            <p>Your Final Score</p>
+            <div class="score-display" id="final-score">0/0</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Try Again</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
